@@ -1,0 +1,54 @@
+================================================================================
+MULTIMODAL RAG + TEXT-TO-SQL AGENT — VS CODE RUN & EXECUTION INSTRUCTIONS
+================================================================================
+
+PROJECT PATH:
+/Users/saiharshavardhan/.gemini/antigravity-ide/scratch/multimodal-rag-sql-agent
+
+--------------------------------------------------------------------------------
+1. OPEN PROJECT IN VS CODE
+--------------------------------------------------------------------------------
+Open VS Code terminal or launch VS Code directly from your terminal:
+
+  code /Users/saiharshavardhan/.gemini/antigravity-ide/scratch/multimodal-rag-sql-agent
+
+--------------------------------------------------------------------------------
+2. RUN FASTAPI BACKEND SERVER (TERMINAL 1)
+--------------------------------------------------------------------------------
+Open a VS Code terminal (Ctrl+` or Cmd+`) and run:
+
+  cd /Users/saiharshavardhan/.gemini/antigravity-ide/scratch/multimodal-rag-sql-agent
+  ./venv/bin/uvicorn src.api.app:app --host 0.0.0.0 --port 8001 --reload
+
+Access API & Docs:
+  - Backend Base API: http://localhost:8001
+  - Interactive Swagger Docs: http://localhost:8001/docs
+
+--------------------------------------------------------------------------------
+3. RUN REACT FRONTEND DASHBOARD (TERMINAL 2)
+--------------------------------------------------------------------------------
+Open a second VS Code terminal tab and run:
+
+  cd /Users/saiharshavardhan/.gemini/antigravity-ide/scratch/multimodal-rag-sql-agent/frontend
+  npm run dev -- --port 5174
+
+Access Dashboard:
+  - React Dashboard UI: http://localhost:5174
+
+--------------------------------------------------------------------------------
+4. RUN BENCHMARK EVALUATION TEST SUITE (OPTIONAL)
+--------------------------------------------------------------------------------
+To test retrieval recall, SQL execution, and citation precision from terminal:
+
+  cd /Users/saiharshavardhan/.gemini/antigravity-ide/scratch/multimodal-rag-sql-agent
+  ./venv/bin/python -m src.eval.benchmark
+
+--------------------------------------------------------------------------------
+5. RE-GENERATE SAMPLE DATABASE & TEST DOCUMENTS (OPTIONAL)
+--------------------------------------------------------------------------------
+If you want to reset or re-generate sample database tables and test PDFs/documents:
+
+  cd /Users/saiharshavardhan/.gemini/antigravity-ide/scratch/multimodal-rag-sql-agent
+  ./venv/bin/python sample_data/create_sample_db.py
+
+================================================================================
